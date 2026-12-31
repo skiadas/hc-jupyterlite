@@ -23,18 +23,24 @@
   },
   "dependencies": {
     "@jupyterlab/services": "~7.7.0",
-    "@jupyterlite/services": "^0.9.0",
-    "highlight.js": "^11.13.0",
-    "marked": "^18.4.5"
+    "@jupyterlite/services": "^0.9.0"
   },
   "devDependencies": {
     "@jupyter/builder": "^1.4.0",
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.5",
     "rimraf": "^6.0.1",
     "typescript": "~5.9.3"
   },
   "sideEffects": false,
   "jupyterlab": {
     "extension": true,
-    "outputDir": "../extensions/jupyterlite-html-exporter"
+    "outputDir": "../extensions/jupyterlite-html-exporter",
+    "sharedPackages": {
+      "@jupyterlite/services": {
+        "bundled": false,
+        "singleton": true
+      }
+    }
   }
 }

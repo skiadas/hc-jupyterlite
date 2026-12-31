@@ -32,6 +32,31 @@ file:
 It does **not** execute cells: students run their cells first, save, then
 export. That's intentional for the first version.
 
+> **Note for extension development:** `js/package.json` marks
+> `@jupyterlite/services` as `"bundled": false, "singleton": true` under
+> `jupyterlab.sharedPackages`. This is required. Without it the extension ships
+> its own copy of `@jupyterlite/services` (including its own `mock-socket`
+> registry), which breaks the in-browser kernel connection: the kernel stays at
+> "Connecting", then "Disconnected", and the console shows failed WebSocket
+> connections to `/api/kernels/.../channels`. Any extension importing
+> `@jupyterlite/services` must share the host's singleton copy.
+
+## Pyodide lockfile
+
+The build enables `PyodideLockAddon` (see `jupyter_lite_config.json`) and
+`requirements.txt` installs `jupyterlite-pyodide-kernel[lock]` (which provides
+`pyodide-lock` and `uv`). At build time this:
+
+- resolves the kernel's Python dependencies and pins them in a local
+  `dist/static/pyodide-lock/pyodide-lock.json`,
+- copies the resulting wheels into `dist/static/pyodide-lock/`,
+- configures Pyodide to prefetch `comm`, `ipykernel`, `ipython` and
+  `pyodide-kernel` on startup instead of resolving them at runtime.
+
+The first build needs network access to jsDelivr and PyPI; downloads are cached
+in `.cache/` (git-ignored). The Pyodide runtime itself (`pyodide.mjs`, wasm,
+stdlib) still loads from the jsDelivr CDN.
+
 ## Local development
 
 Prerequisites: Python 3.12+ and Node.js 20+.

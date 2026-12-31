@@ -4,5 +4,8 @@
   },
   "FederatedExtensionAddon": {
     "extra_labextensions_path": ["extensions"]
+  },
+  "PyodideLockAddon": {
+    "enabled": true
   }
 }

@@ -1,6 +1,7 @@
 # JupyterLite build output / state
 dist/
 .jupyterlite.doit.db
+.cache/
 # Federated extension copied in at build time
 extensions/
 
