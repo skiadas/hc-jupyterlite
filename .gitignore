@@ -1,0 +1,17 @@
+# JupyterLite build output / state
+dist/
+.jupyterlite.doit.db
+# Federated extension copied in at build time
+extensions/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Node
+node_modules/
+js/.yarn/
+js/lib/
+js/tsconfig.tsbuildinfo

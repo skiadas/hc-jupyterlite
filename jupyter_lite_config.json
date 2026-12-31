@@ -1,0 +1,8 @@
+{
+  "LiteBuildConfig": {
+    "contents": ["contents"]
+  },
+  "FederatedExtensionAddon": {
+    "extra_labextensions_path": ["extensions"]
+  }
+}

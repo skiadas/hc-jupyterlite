@@ -1,0 +1,11 @@
+# Core package for building the JupyterLite website
+jupyterlite-core==0.9.0
+
+# Python kernel powered by Pyodide
+jupyterlite-pyodide-kernel==0.9.0
+
+# Dependency for indexing the content
+jupyter-server
+
+# CLI used to build the custom frontend extension (js/)
+jupyter-builder==1.4.0

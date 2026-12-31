@@ -1,0 +1,40 @@
+{
+  "name": "jupyterlite-html-exporter",
+  "version": "0.1.0",
+  "description": "JupyterLite exporter that renders a notebook to a standalone HTML file",
+  "keywords": [
+    "jupyter",
+    "jupyterlab",
+    "jupyterlab-extension",
+    "jupyterlite"
+  ],
+  "license": "BSD-3-Clause",
+  "files": [
+    "lib/**/*.{d.ts,js,js.map,json}",
+    "src/**/*.{ts,tsx}"
+  ],
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "jlpm clean && jlpm build:lib && jlpm build:labextension",
+    "build:labextension": "jupyter-builder build .",
+    "build:lib": "tsc",
+    "clean": "rimraf lib tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "@jupyterlab/services": "~7.7.0",
+    "@jupyterlite/services": "^0.9.0",
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.5"
+  },
+  "devDependencies": {
+    "@jupyter/builder": "^1.4.0",
+    "rimraf": "^6.0.1",
+    "typescript": "~5.9.3"
+  },
+  "sideEffects": false,
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "../extensions/jupyterlite-html-exporter"
+  }
+}
