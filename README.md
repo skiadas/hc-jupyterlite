@@ -57,6 +57,25 @@ The first build needs network access to jsDelivr and PyPI; downloads are cached
 in `.cache/` (git-ignored). The Pyodide runtime itself (`pyodide.mjs`, wasm,
 stdlib) still loads from the jsDelivr CDN.
 
+### Pre-installed Python packages
+
+`PyodideLockAddon.specs` currently pins `datascience==0.18.1` (with `folium`,
+`branca`, `plotly` and the rest of its dependencies; NumPy, pandas, SciPy,
+matplotlib and IPython come from the Pyodide distribution). Students can simply
+`from datascience import *` without `%pip install`. `contents/datascience.ipynb`
+is the starter notebook; the important gotchas it documents:
+
+- Keep `from datascience import *` in a cell with no magics, otherwise the
+  kernel's automatic package loading is skipped and the import fails. Put
+  `%matplotlib inline` in its own cell.
+- `datascience` import forces matplotlib's `agg` backend and breaks inline
+  charts until `%matplotlib inline` switches it back.
+- `datascience` expects `np.set_printoptions(legacy='1.13')`, but JupyterLite
+  resets NumPy's print options between cells, so `hist` (and other plots) emit a
+  `UserWarning`. The starter silences it once with `warnings.filterwarnings`;
+  alternatively set `np.set_printoptions(legacy='1.13')` at the top of the
+  plotting cell.
+
 ## Local development
 
 Prerequisites: Python 3.12+ and Node.js 20+.
